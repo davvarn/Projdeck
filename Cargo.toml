@@ -1,0 +1,24 @@
+[package]
+name = "projdeck"
+version = "0.1.0"
+edition = "2024"
+description = "ProjDeck — a fast, customizable, open-source Rust desktop workspace & batch renamer for all your projects."
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+eframe = { version = "0.36.2", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rfd = "0.17.2"
+regex = "1.13"
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -519,7 +519,7 @@ pub fn build_preview(
 
 fn path_cmp_key(p: &Path) -> String {
     let s = p.to_string_lossy().replace('\\', "/");
-    if cfg!(windows) {
+    if cfg!(any(target_os = "windows", target_os = "macos")) {
         s.to_lowercase()
     } else {
         s
